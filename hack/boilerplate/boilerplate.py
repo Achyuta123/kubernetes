@@ -209,7 +209,7 @@ def get_regexs():
     # strip #!.* from scripts
     regexs["shebang"] = re.compile(r"^(#!.*\n)\n*", re.MULTILINE)
     # Search for generated files
-    regexs["generated"] = re.compile(r"^[/*#]+ +.* DO NOT EDIT\.$", re.MULTILINE)
+    regexs["generated"] = re.compile(r"^[/*#]+? +[^\n]*? DO NOT EDIT\.$", re.MULTILINE)
     return regexs
 
 
