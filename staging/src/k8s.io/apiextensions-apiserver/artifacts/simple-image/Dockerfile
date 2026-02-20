@@ -13,5 +13,7 @@
 # limitations under the License.
 
 FROM gcr.io/distroless/base-debian10:latest
+# Using distroless nonroot user (uid=65532)
+USER 65532:65532
 ADD apiextensions-apiserver /
 ENTRYPOINT ["/apiextensions-apiserver"]

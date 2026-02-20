@@ -13,5 +13,7 @@
 # limitations under the License.
 
 FROM debian
+RUN groupadd -r nonroot && useradd -r -g nonroot nonroot
+USER nonroot
 COPY ./app /app
 ENTRYPOINT /app
