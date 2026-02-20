@@ -19,6 +19,8 @@ ARG SOURCE
 FROM --platform="windows/amd64" mcr.microsoft.com/windows/nanoserver:1809 as nanoserver
 FROM --platform="windows/amd64" $SOURCE as src
 FROM scratch
+RUN groupadd -r nonroot && useradd -r -g nonroot nonroot
+USER nonroot
 
 # NOTE(claudiub): We're basically forcing docker buildx to finish pulling the nanoserver image
 # before continuing with the rest of this Dockerfile.

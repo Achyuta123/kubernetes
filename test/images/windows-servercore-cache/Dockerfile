@@ -15,6 +15,8 @@
 ARG BASEIMAGE
 FROM --platform=windows/amd64 $BASEIMAGE as prep
 FROM scratch
+RUN groupadd -r nonroot && useradd -r -g nonroot nonroot
+USER nonroot
 
 COPY --from=prep /Windows/System32/en-US/nltest.exe.mui /Windows/System32/en-US/nltest.exe.mui
 COPY --from=prep /Windows/System32/nltest.exe /Windows/System32/nltest.exe

@@ -13,5 +13,7 @@
 # limitations under the License.
 
 FROM fedora
+RUN groupadd -r nonroot && useradd -r -g nonroot nonroot
+USER nonroot
 ADD kube-sample-apiserver /
 ENTRYPOINT ["/kube-sample-apiserver"]
