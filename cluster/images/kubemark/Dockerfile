@@ -20,5 +20,7 @@
 # for a list of available versions. This base image should be updated
 # periodically.
 FROM registry.k8s.io/build-image/go-runner:v2.3.1-go1.17.2-bullseye.0
+RUN groupadd -r nonroot && useradd -r -g nonroot nonroot
+USER nonroot
 
 COPY kubemark /kubemark

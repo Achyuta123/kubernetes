@@ -13,6 +13,8 @@
 # limitations under the License.
 
 FROM ubuntu:xenial
+RUN groupadd -r nonroot && useradd -r -g nonroot nonroot
+USER nonroot
 
 RUN apt-get update && apt-get install -y netbase nfs-common=1:1.2.8-9ubuntu12
 
