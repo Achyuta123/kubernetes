@@ -13,6 +13,8 @@
 # limitations under the License.
 
 FROM gcr.io/distroless/static:latest
+# Using distroless nonroot user (uid=65532)
+USER 65532:65532
 
 COPY pod-security-webhook /pod-security-webhook
 

@@ -13,5 +13,7 @@
 # limitations under the License.
 
 FROM fedora
+RUN groupadd -r nonroot && useradd -r -g nonroot nonroot
+USER nonroot
 ADD kube-aggregator /
 ENTRYPOINT ["/kube-aggregator"]
